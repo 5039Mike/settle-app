@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>清算ツール</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <h1>清算ツール</h1>
+      <div style="display:flex;align-items:center;gap:8px">
+        <label style="font-size:12px;color:#6b7280">平均の端数処理：</label>
+        <select id="rounding">
+          <option value="none">しない（小数OK）</option>
+          <option value="round">四捨五入</option>
+          <option value="floor">切り捨て</option>
+          <option value="ceil">切り上げ</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="grid" style="margin:12px 0">
+      <div class="stat"><div class="label">合計支払</div><div class="val amount-right" id="stat-total">-</div></div>
+      <div class="stat"><div class="label">参加人数</div><div class="val" id="stat-count">-</div></div>
+      <div class="stat"><div class="label">平均負担</div><div class="val amount-right" id="stat-avg">-</div></div>
+    </section>
+
+    <div class="card">
+      <div style="overflow-x:auto">
+        <table>
+          <colgroup>
+            <col style="width:33%">
+            <col style="width:27%">
+            <col style="width:23%">
+            <col style="width:10%">
+            <col style="width:7%"><!-- 清算済みチェク欄 -->
+          </colgroup>
+          <thead>
+            <tr>
+              <th>名前</th>
+              <th>負担</th>
+              <th>精算</th>
+              <th></th>
+              <th>済</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn primary" id="btn-add" style="width: 100%;">＋ 参加者を追加</button>
+      </div>
+      <div class="toolbar">
+        <button class="btn export" id="btn-csv">CSVエクスポート</button>
+      </div>
+    </div>
+
+    <footer>* 精算額の合計は <span id="sum-settle">0</span> になります（端数処理設定により微差が出ることがあります）。</footer>
+  </div>
+
+</body>
+</html>
